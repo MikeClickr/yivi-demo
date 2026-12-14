@@ -1,0 +1,58 @@
+/* Alleen aanvullingen op het Amsterdam Design System. */
+
+.yivi-button-bar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ams-space-m);
+}
+
+.yivi-button-bar img {
+  block-size: 3rem;
+  inline-size: auto;
+}
+
+/* De Yivi-web-component in de dialoog */
+.yivi-qr {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--ams-space-l);
+}
+
+.yivi-qr .yivi-web-form {
+  box-shadow: none;
+  max-inline-size: 100%;
+}
+
+.demo-banner {
+  background-color: var(--ams-color-highlight-yellow);
+  font-family: var(--ams-typography-font-family);
+  font-size: 1rem;
+  padding: var(--ams-space-xs) var(--ams-space-m);
+  text-align: center;
+}
+
+/* Wat is Yivi?: foto loopt over in de magenta Spotlight (zoals in Figma) */
+.wat-is-yivi-hero .ams-image {
+  position: relative;
+  z-index: 1;
+}
+
+.wat-is-yivi-hero .ams-spotlight {
+  margin-block-start: -12rem;
+  padding-block-start: calc(12rem + var(--ams-space-2xl));
+}
+
+.wat-is-yivi-content .ams-unordered-list {
+  --ams-unordered-list-font-size: var(--ams-paragraph-large-font-size);
+  --ams-unordered-list-line-height: var(--ams-paragraph-large-line-height);
+}
+
+.wat-is-yivi-video {
+  display: block;
+}
+
+.wat-is-yivi-video:focus-visible {
+  outline: var(--ams-focus-outline, 2px solid #004699);
+  outline-offset: 4px;
+}

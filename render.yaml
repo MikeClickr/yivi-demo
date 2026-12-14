@@ -1,0 +1,11 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: yivi-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      # Optioneel: inkomensgrens voor de Ateliers-demo
+      - key: ATELIER_INCOME_LIMIT
+        value: "51537"

@@ -1,0 +1,4 @@
+node_modules
+dist
+bin/yivi
+bin/SHA256SUMS
