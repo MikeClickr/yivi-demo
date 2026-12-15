@@ -22,6 +22,19 @@ app.use(createProxyMiddleware({ target: YIVI_SERVER, pathFilter: '/irma', change
 
 app.use(express.json());
 
+/** fetch naar de Yivi-server; wacht en probeert opnieuw als die nog opstart. */
+async function yiviFetch(url, init, waitMs = 20_000) {
+  const until = Date.now() + waitMs;
+  for (;;) {
+    try {
+      return await fetch(url, init);
+    } catch (err) {
+      if (Date.now() > until) throw err;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
+}
+
 // id (aan browser gegeven) -> { token (requestor-token), scenario }
 const sessions = new Map();
 
@@ -30,7 +43,7 @@ app.post('/api/yivi/:scenario/start', async (req, res) => {
   if (!scenario) return res.status(404).json({ error: 'Onbekend scenario' });
 
   try {
-    const r = await fetch(`${YIVI_SERVER}/session`, {
+    const r = await yiviFetch(`${YIVI_SERVER}/session`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(scenario.request(req.body ?? {})),
@@ -56,7 +69,7 @@ app.get('/api/yivi/session/:id/result', async (req, res) => {
   const s = sessions.get(req.params.id);
   if (!s) return res.status(404).json({ error: 'Sessie onbekend of verlopen' });
 
-  const r = await fetch(`${YIVI_SERVER}/session/${s.token}/result`);
+  const r = await yiviFetch(`${YIVI_SERVER}/session/${s.token}/result`);
   const result = await r.json();
 
   // Platte lijst attribuut-id -> waarde (alleen geldige bewijzen)
