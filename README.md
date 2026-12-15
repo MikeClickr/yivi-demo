@@ -21,6 +21,11 @@ bedrag; daarom moet de uitgever het afgeleide gegeven als eigen attribuut uitgev
 afgeleide gegeven in `cluis.inkomenConclusie.bracket`. Is dat "€ 51.537 of hoger", dan volgt een
 afwijzing. De grens is in te stellen met `ATELIER_INCOME_LIMIT`.
 
+**Demo 2 — Inloggen bij Ateliers en Broedplaatsen** (Figma: *ABA - Inloggen met Yivi of e-mailadres*)
+start ("Log in op Ateliers en Broedplaatsen") → inlogpagina → "Login met Yivi" → dialoog met QR-code →
+alleen het e-mailadres delen (`irma-demo.sidn-pbdf.email.email` of `pbdf.sidn-pbdf.email.email`) →
+"Mijn portfolio". De login is een demo: hij wordt alleen in de browser (sessionStorage) bewaard.
+
 ## Opstarten
 
 ```bash

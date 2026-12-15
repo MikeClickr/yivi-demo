@@ -66,7 +66,15 @@ export function Ateliers() {
             Heeft u al een account, log dan in.
           </Paragraph>
           <Paragraph size="large">
-            <Link href="#">Log in op Ateliers en Broedplaatsen</Link>
+            <Link
+              href="/ateliers/inloggen"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/ateliers/inloggen');
+              }}
+            >
+              Log in op Ateliers en Broedplaatsen
+            </Link>
           </Paragraph>
         </Grid.Cell>
 

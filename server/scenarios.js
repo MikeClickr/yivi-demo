@@ -71,6 +71,19 @@ export const scenarios = {
     },
   },
 
+  // Figma: "ABA - Inloggen met Yivi of e-mailadres": alleen e-mailadres delen.
+  'ateliers-login': {
+    title: 'Inloggen Ateliers en Broedplaatsen',
+    request: () => ({
+      '@context': DISCLOSE,
+      disclose: [[[ATTR.emailDemo], [ATTR.emailReal]]],
+    }),
+    evaluate(attrs) {
+      const email = attrs[ATTR.emailDemo] ?? attrs[ATTR.emailReal];
+      return { approved: Boolean(email), reason: email ? 'Ingelogd.' : 'Geen e-mailadres gedeeld.' };
+    },
+  },
+
   // Zet demo-gegevens in de Yivi-app (uitgifte door de eigen server).
   'demo-gegevens': {
     title: 'Demo-gegevens in Yivi zetten',

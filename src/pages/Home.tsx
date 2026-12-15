@@ -8,6 +8,11 @@ const demos = [
     text: 'Deel naam, e-mailadres, telefoonnummer en of uw inkomen onder de grens ligt, om een account aan te maken.',
   },
   {
+    href: '/ateliers/inloggen',
+    title: 'Inloggen bij Ateliers en Broedplaatsen',
+    text: 'Log in met Yivi door alleen uw e-mailadres te delen, en kom op uw portfolio.',
+  },
+  {
     href: '/demo-gegevens',
     title: 'Demo-gegevens in uw Yivi-app zetten',
     text: 'Eerst doen: laad persoonsgegevens, e-mailadres, telefoonnummer en inkomen (demo) in uw Yivi-app.',

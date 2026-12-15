@@ -22,7 +22,7 @@ export type YiviResult = {
   proofStatus?: string;
   valid: boolean;
   attributes: Record<string, string>;
-  outcome?: { approved: boolean; limit: number; reason: string };
+  outcome?: { approved: boolean; limit?: number; reason: string };
 };
 
 /**

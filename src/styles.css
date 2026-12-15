@@ -56,3 +56,32 @@
   outline: var(--ams-focus-outline, 2px solid #004699);
   outline-offset: 4px;
 }
+
+/* Mijn portfolio */
+.portfolio-placeholder {
+  align-items: center;
+  border: 2px dashed var(--ams-color-interactive);
+  display: flex;
+  justify-content: center;
+  margin-block-end: var(--ams-space-l);
+  min-block-size: 10rem;
+  padding: var(--ams-space-l);
+}
+
+.portfolio-status {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portfolio-status-item {
+  align-items: center;
+  display: flex;
+  font-family: var(--ams-typography-font-family);
+  font-size: var(--ams-paragraph-large-font-size);
+  gap: var(--ams-space-s);
+  margin-block-end: var(--ams-space-xs);
+}
+
+.status-info { color: var(--ams-color-feedback-info, #009dec); }
+.status-warning { color: var(--ams-color-feedback-warning, #ff9100); }

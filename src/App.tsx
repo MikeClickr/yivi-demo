@@ -1,5 +1,6 @@
 import { Grid, Page, PageFooter, PageHeader, Paragraph, StandaloneLink } from '@amsterdam/design-system-react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { AppLink } from './components/AppLink';
 import { Home } from './pages/Home';
@@ -8,10 +9,25 @@ import { AteliersBevestiging } from './pages/ateliers/Bevestiging';
 import { AteliersZelfInvullen } from './pages/ateliers/ZelfInvullen';
 import { WatIsYivi } from './pages/ateliers/WatIsYivi';
 import { DemoGegevens } from './pages/DemoGegevens';
+import { AteliersInloggen } from './pages/ateliers/Inloggen';
+import { AteliersPortfolio } from './pages/ateliers/Portfolio';
+import { clearLogin, getLogin } from './session';
+
+function Uitloggen() {
+  clearLogin();
+  return <Navigate to="/ateliers/inloggen" replace />;
+}
 
 export function App() {
   const { pathname } = useLocation();
   const brandName = pathname.startsWith('/ateliers') ? 'Ateliers en Broedplaatsen' : "Yivi-demo's";
+  const [login, setLoginState] = useState(getLogin);
+  useEffect(() => {
+    const update = () => setLoginState(getLogin());
+    window.addEventListener('login-change', update);
+    return () => window.removeEventListener('login-change', update);
+  }, []);
+  const loggedInAteliers = login && pathname.startsWith('/ateliers');
 
   return (
     <>
@@ -26,10 +42,27 @@ export function App() {
           logoAccessibleName="Gemeente Amsterdam logo"
           menuButtonText="Pagina’s"
           menuItems={
-            <>
-              <PageHeader.MenuLink href="/">Alle demo’s</PageHeader.MenuLink>
-              <PageHeader.MenuLink href="/demo-gegevens">Demo-gegevens in Yivi</PageHeader.MenuLink>
-            </>
+            loggedInAteliers ? (
+              <>
+                <PageHeader.MenuLink href="/ateliers/portfolio" linkComponent={AppLink} fixed>
+                  {login.email}
+                </PageHeader.MenuLink>
+                <PageHeader.MenuLink href="#" fixed>
+                  Aanbod
+                </PageHeader.MenuLink>
+                <PageHeader.MenuLink href="#" fixed>
+                  Mijn reacties
+                </PageHeader.MenuLink>
+                <PageHeader.MenuLink href="/ateliers/uitloggen" linkComponent={AppLink} fixed>
+                  Log uit
+                </PageHeader.MenuLink>
+              </>
+            ) : (
+              <>
+                <PageHeader.MenuLink href="/">Alle demo’s</PageHeader.MenuLink>
+                <PageHeader.MenuLink href="/demo-gegevens">Demo-gegevens in Yivi</PageHeader.MenuLink>
+              </>
+            )
           }
           noMenuButtonOnWideWindow={false}
         />
@@ -41,6 +74,9 @@ export function App() {
             <Route path="/ateliers/bevestiging" element={<AteliersBevestiging />} />
             <Route path="/ateliers/zelf-invullen" element={<AteliersZelfInvullen />} />
             <Route path="/ateliers/wat-is-yivi" element={<WatIsYivi />} />
+            <Route path="/ateliers/inloggen" element={<AteliersInloggen />} />
+            <Route path="/ateliers/portfolio" element={<AteliersPortfolio />} />
+            <Route path="/ateliers/uitloggen" element={<Uitloggen />} />
           </Routes>
         </main>
         <PageFooter>
