@@ -23,7 +23,7 @@ app.use(createProxyMiddleware({ target: YIVI_SERVER, pathFilter: '/irma', change
 app.use(express.json());
 
 /** fetch naar de Yivi-server; wacht en probeert opnieuw als die nog opstart. */
-async function yiviFetch(url, init, waitMs = 20_000) {
+async function yiviFetch(url, init, waitMs = 120_000) {
   const until = Date.now() + waitMs;
   for (;;) {
     try {
