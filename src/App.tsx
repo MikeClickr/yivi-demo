@@ -1,6 +1,6 @@
 import { Grid, Page, PageFooter, PageHeader, Paragraph, StandaloneLink } from '@amsterdam/design-system-react';
 import { useEffect, useState } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 
 import { AppLink } from './components/AppLink';
 import { Home } from './pages/Home';
@@ -14,8 +14,12 @@ import { AteliersPortfolio } from './pages/ateliers/Portfolio';
 import { clearLogin, getLogin } from './session';
 
 function Uitloggen() {
-  clearLogin();
-  return <Navigate to="/ateliers/inloggen" replace />;
+  const navigate = useNavigate();
+  useEffect(() => {
+    clearLogin();
+    navigate('/ateliers/inloggen', { replace: true });
+  }, [navigate]);
+  return null;
 }
 
 export function App() {
